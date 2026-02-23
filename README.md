@@ -39,6 +39,30 @@ This project is specifically structured to demonstrate these benefits through pr
 
 ---
 
+## 📂 Project Structure
+
+Below is the layout of the demo project, showing how we organize our tests and target assets:
+
+```text
+Playwright-CLI-Demo/
+├── 📂 demo-app/
+│   └── 📄 index.html        # 🎯 Local test target (Contact Form & Todos)
+├── 📂 screenshots/          # 🖼️ Generated visual evidence (on-run)
+├── 📂 tests/                # 🧪 Demonstration Test Specs
+│   ├── 📄 01-navigation.spec.js   # 🛰️ UI basics & Assertions
+│   ├── 📄 02-api-testing.spec.js  # 🔌 REST API validation (@api)
+│   ├── 📄 03-screenshot-video.spec.js # 📹 Multimedia capture demo
+│   ├── 📄 04-codegen-sample.spec.js # ✍️ Recorded via Codegen
+│   ├── 📄 05-tracing.spec.js      # 🕵️ Trace Viewer forensics
+│   └── 📄 06-debug.spec.js        # 🐞 Interactive Inspector demo
+├── 📂 test-results/         # 📁 Auto-generated (Traces, Screenshots, Videos)
+├── 📜 playwright.config.js  # ⚙️ CLI-overridable configuration
+├── 📜 package.json          # 📦 Dependencies & scripts
+└── 📜 README.md             # 📖 This documentation
+```
+
+---
+
 ## ⚡ Essential Commands Cheat Sheet
 
 | Command | Why it's useful |
@@ -55,26 +79,26 @@ This project is specifically structured to demonstrate these benefits through pr
 
 ## 🧪 Running the Demos
 
-1.  **Navigate to Project Root** and install dependencies:
+1.  **🚀 Setup Project**:
     ```bash
     npm install
     npx playwright install
     ```
 
-2.  **Try the 01-Navigation Demo (Visible mode):**
+2.  **🛰️ UI Navigation Demo**:
     ```bash
     npx playwright test tests/01-navigation.spec.js --headed
     ```
 
-3.  **Try the 02-API Demo (Fastest mode):**
+3.  **🔌 API Validation Demo**:
     ```bash
     npx playwright test --grep @api
     ```
 
-4.  **Try the 05-Trace Explorer:**
+4.  **🕵️ Trace Viewer Demo**:
     ```bash
     npx playwright test tests/05-tracing.spec.js --trace=on
-    # After failure or success, view the results:
+    # Open the generated trace file
     npx playwright show-trace
     ```
 
@@ -83,3 +107,9 @@ This project is specifically structured to demonstrate these benefits through pr
 ## 🌟 Summary
 
 By mastering the Playwright CLI, you move beyond simple "script running" and into professional **test engineering**. This project provides the sandbox to practice those essential commands.
+
+---
+
+### 👤 Author
+**Saran Kumar**  
+🚀 [GitHub Profile](https://github.com/mvsaran)
