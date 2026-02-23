@@ -1,0 +1,75 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - heading "🎭 Playwright CLI Demo App" [level=1] [ref=e4]
+      - paragraph [ref=e5]: A simple test target for Playwright CLI demonstrations
+    - generic [ref=e6]: v1.0
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - heading "📋 Contact Form" [level=2] [ref=e9]
+      - generic [ref=e10]:
+        - textbox "Your Name" [ref=e11]
+        - textbox "Your Email" [ref=e12]
+        - textbox "Your Message" [ref=e13]
+        - button "Submit" [ref=e14] [cursor=pointer]
+    - generic [ref=e15]:
+      - heading "✅ Todo List" [level=2] [ref=e16]
+      - generic [ref=e17]:
+        - textbox "Add a new task..." [ref=e18]
+        - button "Add" [ref=e19] [cursor=pointer]
+      - list [ref=e20]:
+        - listitem [ref=e21]:
+          - generic [ref=e22]: Learn Playwright CLI
+          - button "Done" [active] [ref=e23] [cursor=pointer]
+      - generic [ref=e24]: 1 task (0 completed)
+    - generic [ref=e25]:
+      - heading "⚡ CLI Commands Quick Reference" [level=2] [ref=e26]
+      - table [ref=e27]:
+        - rowgroup [ref=e28]:
+          - row "Command What It Does" [ref=e29]:
+            - columnheader "Command" [ref=e30]
+            - columnheader "What It Does" [ref=e31]
+        - rowgroup [ref=e32]:
+          - row "npx playwright test Run all tests" [ref=e33]:
+            - cell "npx playwright test" [ref=e34]
+            - cell "Run all tests" [ref=e35]
+          - row "npx playwright test --headed Run tests in visible browser" [ref=e36]:
+            - cell "npx playwright test --headed" [ref=e37]
+            - cell "Run tests in visible browser" [ref=e38]
+          - row "npx playwright test --debug Open Playwright Inspector" [ref=e39]:
+            - cell "npx playwright test --debug" [ref=e40]
+            - cell "Open Playwright Inspector" [ref=e41]
+          - row "npx playwright codegen <url> Record actions as test code" [ref=e42]:
+            - cell "npx playwright codegen <url>" [ref=e43]
+            - cell "Record actions as test code" [ref=e44]
+          - row "npx playwright show-report Open HTML test report" [ref=e45]:
+            - cell "npx playwright show-report" [ref=e46]
+            - cell "Open HTML test report" [ref=e47]
+          - row "npx playwright show-trace Open Trace Viewer" [ref=e48]:
+            - cell "npx playwright show-trace" [ref=e49]
+            - cell "Open Trace Viewer" [ref=e50]
+          - row "npx playwright test --grep @api Filter tests by tag" [ref=e51]:
+            - cell "npx playwright test --grep @api" [ref=e52]
+            - cell "Filter tests by tag" [ref=e53]
+          - row "npx playwright test --project=firefox Run on specific browser" [ref=e54]:
+            - cell "npx playwright test --project=firefox" [ref=e55]
+            - cell "Run on specific browser" [ref=e56]
+          - row "npx playwright install Install browsers" [ref=e57]:
+            - cell "npx playwright install" [ref=e58]
+            - cell "Install browsers" [ref=e59]
+    - generic [ref=e60]:
+      - heading "🏷️ Playwright CLI Benefits" [level=2] [ref=e61]
+      - generic [ref=e62]:
+        - generic [ref=e63]: Cross-Browser
+        - generic [ref=e64]: Code Generation
+        - generic [ref=e65]: Trace Viewer
+        - generic [ref=e66]: API Testing
+        - generic [ref=e67]: Screenshot/Video
+        - generic [ref=e68]: Mobile Emulation
+        - generic [ref=e69]: Parallel Execution
+        - generic [ref=e70]: HTML Reports
+        - generic [ref=e71]: CI/CD Ready
+```

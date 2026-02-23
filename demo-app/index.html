@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright CLI Demo App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+    }
+
+    header span {
+      font-size: 0.85rem;
+      background: #e94560;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: #1a1a2e;
+      border-bottom: 2px solid #e94560;
+      padding-bottom: 8px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #e94560;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #c73652;
+    }
+
+    #form-message {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    #form-message.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+
+    #form-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+
+    .todo-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .todo-row input {
+      margin-bottom: 0;
+    }
+
+    #todo-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    #todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    #todo-list li.done span {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    #todo-list li button {
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      background: #6c757d;
+    }
+
+    #todo-count {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1a1a2e;
+      color: #fff;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      margin: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 10px;
+      text-align: left;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8f9fa;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <h1>🎭 Playwright CLI Demo App</h1>
+      <p style="font-size:0.85rem;opacity:0.8;margin-top:4px">A simple test target for Playwright CLI demonstrations</p>
+    </div>
+    <span>v1.0</span>
+  </header>
+
+  <div class="container">
+
+    <!-- Contact Form -->
+    <div class="card">
+      <h2>📋 Contact Form</h2>
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="Your Name" />
+        <input type="email" id="email" placeholder="Your Email" />
+        <textarea id="message" rows="3" placeholder="Your Message"></textarea>
+        <button type="submit" id="submit-btn">Submit</button>
+      </form>
+      <div id="form-message"></div>
+    </div>
+
+    <!-- Todo List -->
+    <div class="card">
+      <h2>✅ Todo List</h2>
+      <div class="todo-row">
+        <input type="text" id="todo-input" placeholder="Add a new task..." />
+        <button id="add-todo">Add</button>
+      </div>
+      <ul id="todo-list"></ul>
+      <div id="todo-count">0 tasks</div>
+    </div>
+
+    <!-- CLI Commands Reference Table -->
+    <div class="card">
+      <h2>⚡ CLI Commands Quick Reference</h2>
+      <table id="cli-table">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>What It Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>npx playwright test</td>
+            <td>Run all tests</td>
+          </tr>
+          <tr>
+            <td>npx playwright test --headed</td>
+            <td>Run tests in visible browser</td>
+          </tr>
+          <tr>
+            <td>npx playwright test --debug</td>
+            <td>Open Playwright Inspector</td>
+          </tr>
+          <tr>
+            <td>npx playwright codegen &lt;url&gt;</td>
+            <td>Record actions as test code</td>
+          </tr>
+          <tr>
+            <td>npx playwright show-report</td>
+            <td>Open HTML test report</td>
+          </tr>
+          <tr>
+            <td>npx playwright show-trace</td>
+            <td>Open Trace Viewer</td>
+          </tr>
+          <tr>
+            <td>npx playwright test --grep @api</td>
+            <td>Filter tests by tag</td>
+          </tr>
+          <tr>
+            <td>npx playwright test --project=firefox</td>
+            <td>Run on specific browser</td>
+          </tr>
+          <tr>
+            <td>npx playwright install</td>
+            <td>Install browsers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Feature Badges -->
+    <div class="card">
+      <h2>🏷️ Playwright CLI Benefits</h2>
+      <div>
+        <span class="badge">Cross-Browser</span>
+        <span class="badge">Code Generation</span>
+        <span class="badge">Trace Viewer</span>
+        <span class="badge">API Testing</span>
+        <span class="badge">Screenshot/Video</span>
+        <span class="badge">Mobile Emulation</span>
+        <span class="badge">Parallel Execution</span>
+        <span class="badge">HTML Reports</span>
+        <span class="badge">CI/CD Ready</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Contact form logic
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const msg = document.getElementById('form-message');
+      if (name && email && message) {
+        msg.textContent = `Thank you, ${name}! Your message has been sent.`;
+        msg.className = 'success';
+        this.reset();
+      } else {
+        msg.textContent = 'Please fill in all fields.';
+        msg.className = 'error';
+      }
+    });
+
+    // Todo list logic
+    let todos = [];
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      list.innerHTML = '';
+      todos.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.className = t.done ? 'done' : '';
+        li.innerHTML = `<span>${t.text}</span>
+          <button onclick="toggleTodo(${i})">${t.done ? 'Undo' : 'Done'}</button>`;
+        list.appendChild(li);
+      });
+      document.getElementById('todo-count').textContent =
+        `${todos.length} task${todos.length !== 1 ? 's' : ''} (${todos.filter(t => t.done).length} completed)`;
+    }
+    function toggleTodo(i) { todos[i].done = !todos[i].done; renderTodos(); }
+    document.getElementById('add-todo').addEventListener('click', () => {
+      const inp = document.getElementById('todo-input');
+      const text = inp.value.trim();
+      if (text) { todos.push({ text, done: false }); inp.value = ''; renderTodos(); }
+    });
+    document.getElementById('todo-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('add-todo').click();
+    });
+  </script>
+</body>
+
+</html>
